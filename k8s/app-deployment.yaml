@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartparcelapi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smartparcelapi
+  template:
+    metadata:
+      labels:
+        app: smartparcelapi
+    spec:
+      containers:
+        - name: smartparcelapi
+          image: smartparcel-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: ConnectionStrings__ParcelDb
+              value: "Server=host.docker.internal,1433;Database=ParcelIntegrationDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;"
+          volumeMounts:
+            - name: app-storage
+              mountPath: /app/data
+      volumes:
+        - name: app-storage
+          persistentVolumeClaim:
+            claimName: smartparcel-pvc

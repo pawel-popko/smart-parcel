@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Database/">
+    <File Path="Database/001_create_database_and_schema.sql" />
+    <File Path="Database/011_table_generated_city_records.sql" />
+    <File Path="Database/012_table_shipments.sql" />
+    <File Path="Database/021_proc_generate_city_records.sql" />
+    <File Path="Database/022_proc_create_shipment_and_return_parcel_number.sql" />
+    <File Path="Database/023_proc_get_city_counts_pivot.sql" />
+    <File Path="Database/061_test_generate_city_records.sql" />
+    <File Path="Database/062_test_create_shipment_and_return_parcel_number.sql" />
+    <File Path="Database/063_test_get_city_counts_pivot.sql" />
+  </Folder>
+  <Folder Name="/Elementy rozwiązania/">
+    <File Path="docker-compose.yml" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/k8s/">
+    <File Path="k8s/app-deployment.yaml" />
+    <File Path="k8s/app-pv.yaml" />
+    <File Path="k8s/app-pvc.yaml" />
+    <File Path="k8s/app-service-clusterip.yaml" />
+    <File Path="k8s/app-service-nodeport.yaml" />
+  </Folder>
+  <Project Path="SmartParcelApi/SmartParcelApi.csproj" />
+</Solution>
